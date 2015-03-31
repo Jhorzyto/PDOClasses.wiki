@@ -4,11 +4,11 @@ Como já foi descrito no readme, esse conjunto de classes tem como objetivo exec
 
 Antes, irei apresentar as classes.: 
 
-* [Conexao.class.php](https://github.com/Jhorzyto/PDOClasses/blob/master/Conexao.class.php) : Classe responsável por configurar o banco de dados, o meu está configurado para o MySql, fiquem a vontade para configurar outro banco. 
-* [SelectPDO.class.php](https://github.com/Jhorzyto/PDOClasses/blob/master/SelectPDO.class.php) : Classe responsável para realizar consultas sql.
-* [InsertPDO.class.php](https://github.com/Jhorzyto/PDOClasses/blob/master/InsertPDO.class.php) : Classe responsável para realizar inserções sql.
-* [UpdatePDO.class.php](https://github.com/Jhorzyto/PDOClasses/blob/master/UpdatePDO.class.php) : Classe responsável para realizar atualizações sql.
-* [DeletePDO.class.php](https://github.com/Jhorzyto/PDOClasses/blob/master/DeletePDO.class.php) : Classe responsável para realizar exclusões sql.
+* [Conexao.class.php](https://github.com/Jhorzyto/PDOClasses/wiki/Conexao) : Classe responsável por configurar o banco de dados, o meu está configurado para o MySql, fiquem a vontade para configurar outro banco. 
+* [SelectPDO.class.php](https://github.com/Jhorzyto/PDOClasses/wiki/SelectPDO) : Classe responsável para realizar consultas sql.
+* [InsertPDO.class.php](https://github.com/Jhorzyto/PDOClasses/wiki/InsertPDO) : Classe responsável para realizar inserções sql.
+* [UpdatePDO.class.php](https://github.com/Jhorzyto/PDOClasses/wiki/UpdatePDO) : Classe responsável para realizar atualizações sql.
+* [DeletePDO.class.php](https://github.com/Jhorzyto/PDOClasses/wiki/DeletePDO) : Classe responsável para realizar exclusões sql.
 
 Classes opcionais : 
 
