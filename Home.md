@@ -12,6 +12,6 @@ Antes, irei apresentar as classes.:
 
 Classes opcionais : 
 
-[Log.class.php](https://github.com/Jhorzyto/PDOClasses/blob/master/Log.class.php) : Classe para armazenar log em caso de erros, por violação, tabela invalida ou qualquer erro relacionado a ação. O método inserirLog está vazio pois está a critério de cada um, alguns armazenam em arquivos, outros armazenam no próprio banco, então deixei vazio.
+* [Log.class.php](https://github.com/Jhorzyto/PDOClasses/blob/master/Log.class.php) : Classe para armazenar log em caso de erros, por violação, tabela invalida ou qualquer erro relacionado a ação. O método inserirLog está vazio pois está a critério de cada um, alguns armazenam em arquivos, outros armazenam no próprio banco, então deixei vazio.
 
 Bom, são estas!!
