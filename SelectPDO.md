@@ -230,3 +230,62 @@ Agora a mesma estrutura SQL como objeto:
 `$consulta->adicionarColunas( 'Country' );`
 
 `$resultado = $consulta->processarPDO();`
+
+### 6. Método "adicionarTabelas" 
+Este método é responsável por adicionar tabelas para realizar consultas relacionadas, se o usuário usar apenas 1 parâmetro, o sistema faz o relacionamento atráves do Natual Join, contudo se os outros 2 parâmetros estiverem preenchidos, o sistema usa o inner join.
+
+* 1º Parâmetro ( Nome da Tabela para Relacionamento ) **Obrigatório** :  
+
+> Esse parâmetro recebe o nome da tabela no qual a consulta fará relacionamento, tanto para natural join, quando para inner join.
+
+* 2º Parâmetro ( Nome da coluna da tabela atual para condição ) **Não obrigatório** : 
+
+> Esse parâmetro recebe o nome da coluna da tabela atual que deseja comparar com a coluna da tabela de relacionamento, usada apenas caso escolha inner join como relacionamento.
+
+* 3º Parâmetro ( Nome da coluna da tabela de relacionamento para condição ) **Não obrigatório** : 
+
+> Esse parâmetro recebe o nome da coluna da tabela de relacionamento que deseja comparar com a coluna da tabela atual, usada apenas caso escolha inner join como relacionamento.
+
+Vamos aos exemplos
+
+**Exemplo 1: Natural Join**
+
+Linha SQL
+
+`SELECT id,aval1,cval1 FROM table111 NATURAL JOIN table113;` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'table111' );`
+
+`$consulta->adicionarColunas( 'id' );`
+
+`$consulta->adicionarColunas( 'aval1' );`
+
+`$consulta->adicionarColunas( 'cval1' );`
+
+`$consulta->adicionarTabelas( 'table113' );`
+
+`$resultado = $consulta->processarPDO();`
+
+**Exemplo 2: Inner Join**
+
+Linha SQL
+
+`SELECT p.*, c.nome AS categoria FROM produtos AS p INNER JOIN categorias AS c ON p.categoria_id = c.id ORDER BY p.nome ASC;` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'produtos AS p' );`
+
+`$consulta->adicionarColunas( 'p.*' );`
+
+`$consulta->adicionarColunas( '(c.nome) AS categoria' );`
+
+`$consulta->adicionarTabelas( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`
+
+`$consulta->adicionarOrdenacoes( 'p.nome' );`
+
+`$resultado = $consulta->processarPDO();`
+
+> Observação: Notem que no segundo exemplo é necessário ter um pouco de atenção e de conhecimento de inner join para fazer uma comparação. A principio pode ser difícil, mas com o tempo é bem simples compreender, além de adicionar vários relacionamentos. rs
