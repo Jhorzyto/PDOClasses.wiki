@@ -391,3 +391,78 @@ Agora a mesma estrutura SQL como objeto:
 `$consulta->adicionarLimites( 30 , 15 );`
 
 `$resultado = $consulta->processarPDO();`
+
+### 10. Método "processarPDO" 
+Este método mais importante da classe, é ele quem faz todo o processo e converte consulta para o pdo. Ele não tem parâmetros e seu retorno é um objeto do tipo **"PDO"** caso ocorra tudo bem, caso contrário ele retorna **"false"** . Ahhh, esse método só pode ser chamado após organizar sua consulta, recomendamos armazenar o retorno desse método em outra variável como podem ver nos exemplos. 
+
+Vamos aos exemplos.
+
+**Exemplo 1**
+
+Linha SQL
+
+`SELECT nome, email, email2 FROM tbl_usuarios WHERE id = 2;` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'tbl_usuarios' );`
+
+`$consulta->adicionarCondicoes( 'id' , "=" , 2 );`
+
+`$consulta->adicionarColunas( 'nome' );`
+
+`$consulta->adicionarColunas( 'email' );`
+
+`$consulta->adicionarColunas( 'email2' );`
+
+`$resultado = $consulta->processarPDO();`
+
+`if ( is_object($resultado) ) {`
+
+`	echo "Esta consulta retornou " . $resultado->rowCount() . " linhas!\n\n"; `
+
+`	foreach ( $resultado->fetchAll(PDO::FETCH_ASSOC) as $valor) `
+
+`		echo "| Nome: {$valor[ 'nome' ]} | Email Principal: {$valor[ 'email' ]} | Email Opcional: {$valor[ 'email2' ]} \n"`
+
+`} else {`
+
+`	echo 'Ocorreu um erro e foi gerado um arquivo com o  erro encontrado para o administrador!' ;`
+
+`}`
+
+**Exemplo 2**
+
+Linha SQL
+
+`SELECT p.*, c.nome AS categoria FROM produtos AS p INNER JOIN categorias AS c ON p.categoria_id = c.id ORDER BY p.nome ASC;` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'produtos AS p' );`
+
+`$consulta->adicionarColunas( 'p.*' );`
+
+`$consulta->adicionarColunas( '(c.nome) AS categoria' );`
+
+`$consulta->adicionarTabelas( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`
+
+`$consulta->adicionarOrdenacoes( 'p.nome' );`
+
+`$resultado = $consulta->processarPDO();`
+
+`if ( is_object($resultado) ) {`
+
+`	echo "Esta consulta retornou " . $resultado->rowCount() . " linhas!\n\n"; `
+
+`	foreach ( $resultado->fetchAll(PDO::FETCH_ASSOC) as $valor) `
+
+`		echo "| Id: {$valor[ 'id' ]} | Categorias: {$valor[ 'categoria' ]} \n"`
+
+`} else {`
+
+`	echo 'Ocorreu um erro e foi gerado um arquivo com o  erro encontrado para o administrador!' ;`
+
+`}`
+
+Bom esses são os métodos disponíveis da classe SelectPDO, caso estejam com dificuldades, ou querendo uma ajuda com uma consulta, segue o link do meu G+ https://plus.google.com/u/0/+JhordanLima
