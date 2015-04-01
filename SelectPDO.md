@@ -174,7 +174,7 @@ Este método é responsável por atribuir os operadores lógicos entre as condi�
 
 * 1º Parâmetro ( Operador Lógico ) **Não obrigatório** : 
 
-> Esse parâmetro tem valor padrão **AND**, os valores aceitos são "AND" , "OR" , "NOT".
+> Este parâmetro tem valor padrão **AND**, os valores aceitos são "AND" , "OR" , "NOT".
 
 Vamos ao exemplo
 
@@ -205,7 +205,7 @@ Este método é responsável por atribuir as colunas nas quais você deseja rece
 
 * 1º Parâmetro ( Nome da Coluna ) **Não obrigatório** :  
 
-> Esse parâmetro tem valor padrão **'*'** , que é responsável por mostrar todas as colunas da tabela. Os valores recebidos nesse parâmetro podem ser por exemplo 'username' ou '(user.username) as User_name', dependendo dá lógica, este segundo exemplo usamos geralmente no caso do inner join.
+> Este parâmetro tem valor padrão **'*'** , que é responsável por mostrar todas as colunas da tabela. Os valores recebidos nesse parâmetro podem ser por exemplo 'username' ou '(user.username) as User_name', dependendo dá lógica, este segundo exemplo usamos geralmente no caso do inner join.
 
 Vamos ao exemplo, aproveitando o exemplo anterior
 
@@ -231,20 +231,20 @@ Agora a mesma estrutura SQL como objeto:
 
 `$resultado = $consulta->processarPDO();`
 
-### 6. Método "adicionarTabelas" 
+### 7. Método "adicionarTabelas" 
 Este método é responsável por adicionar tabelas para realizar consultas relacionadas, se o usuário usar apenas 1 parâmetro, o sistema faz o relacionamento atráves do Natual Join, contudo se os outros 2 parâmetros estiverem preenchidos, o sistema usa o inner join.
 
 * 1º Parâmetro ( Nome da Tabela para Relacionamento ) **Obrigatório** :  
 
-> Esse parâmetro recebe o nome da tabela no qual a consulta fará relacionamento, tanto para natural join, quando para inner join.
+> Este parâmetro recebe o nome da tabela no qual a consulta fará relacionamento, tanto para natural join, quando para inner join.
 
 * 2º Parâmetro ( Nome da coluna da tabela atual para condição ) **Não obrigatório** : 
 
-> Esse parâmetro recebe o nome da coluna da tabela atual que deseja comparar com a coluna da tabela de relacionamento, usada apenas caso escolha inner join como relacionamento.
+> Este parâmetro recebe o nome da coluna da tabela atual que deseja comparar com a coluna da tabela de relacionamento, usada apenas caso escolha inner join como relacionamento.
 
 * 3º Parâmetro ( Nome da coluna da tabela de relacionamento para condição ) **Não obrigatório** : 
 
-> Esse parâmetro recebe o nome da coluna da tabela de relacionamento que deseja comparar com a coluna da tabela atual, usada apenas caso escolha inner join como relacionamento.
+> Este parâmetro recebe o nome da coluna da tabela de relacionamento que deseja comparar com a coluna da tabela atual, usada apenas caso escolha inner join como relacionamento.
 
 Vamos aos exemplos
 
@@ -289,3 +289,105 @@ Agora a mesma estrutura SQL como objeto:
 `$resultado = $consulta->processarPDO();`
 
 > Observação: Notem que no segundo exemplo é necessário ter um pouco de atenção e de conhecimento de inner join para fazer uma comparação. A principio pode ser difícil, mas com o tempo é bem simples compreender, além de adicionar vários relacionamentos. rs
+
+### 8. Método "adicionarOrdenacoes" 
+Este método é responsável por adicionar uma ordenação por coluna em crescente ou decrescente.
+
+* 1º Parâmetro ( Nome da coluna para ordenar ) **Obrigatório** :  
+
+> Este parâmetro recebe o nome da coluna no qual deseja ordenação.
+
+* 2º Parâmetro ( Tipo de ordenação ) **Não obrigatório** : 
+
+> Este parâmetro tem como valor padrão **"ASC"**, os valores permitidos são "ASC" e "DESC". Este parâmetro armazena o tipo de ordenação que deseja à coluna.
+
+Vamos aos exemplos
+
+**Exemplo 1**
+
+Linha SQL
+
+`SELECT * FROM t1 WHERE key_part1 > constant ORDER BY key_part1 ASC;` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 't1' );`
+
+`$consulta->adicionarCondicoes( 'key_part1' , ">" , 'constant' );`
+
+`$consulta->adicionarColunas( );`
+
+`$consulta->adicionarOrdenacoes( 'key_part1' , 'ASC' );`
+
+`$resultado = $consulta->processarPDO();`
+
+**Exemplo 2**
+
+Linha SQL
+
+`SELECT * FROM t1 ORDER BY key_part1 DESC, key_part2 ASC;` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 't1' );`
+
+`$consulta->adicionarColunas( );`
+
+`$consulta->adicionarOrdenacoes( 'key_part1' , 'DESC' );`
+
+`$consulta->adicionarOrdenacoes( 'key_part2' );`
+
+`$resultado = $consulta->processarPDO();`
+
+### 9. Método "adicionarLimites" 
+Este método é responsável por adicionar um limite na quantidade de linhas da consulta.
+
+* 1º Parâmetro ( Limite inicial ) **Obrigatório** :  
+
+> Este parâmetro recebe o número do limite inicial.
+
+* 2º Parâmetro ( Limite final ) **Obrigatório** : 
+
+> Este parâmetro recebe o número do limite final.
+
+Método bem simples, vamos aos exemplos para ficar mais claro.
+
+**Exemplo 1**
+
+Linha SQL
+
+`SELECT * FROM noticias WHERE ativa = 1 ORDER BY data DESC LIMIT 0, 15` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'noticias' );`
+
+`$consulta->adicionarCondicoes( 'ativa' , "=" , 1 );`
+
+`$consulta->adicionarColunas( );`
+
+`$consulta->adicionarOrdenacoes( 'data' , 'DESC' );`	
+
+`$consulta->adicionarLimites( 0 , 15 );`
+
+`$resultado = $consulta->processarPDO();`
+
+**Exemplo 2**
+
+Linha SQL
+
+`SELECT * FROM noticias WHERE ativa = 1 ORDER BY data DESC LIMIT 30, 15` 
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'noticias' );`
+
+`$consulta->adicionarCondicoes( 'ativa' , "=" , 1 );`
+
+`$consulta->adicionarColunas( );`
+
+`$consulta->adicionarOrdenacoes( 'data' , 'DESC' );`	
+
+`$consulta->adicionarLimites( 30 , 15 );`
+
+`$resultado = $consulta->processarPDO();`
