@@ -93,3 +93,140 @@ Agora a mesma estrutura SQL como objeto:
 `$resultado = $consulta->processarPDO();`
 
 > Observação: Notem que quando se trata com mais de 2 condições, a classe compara a primeira com a segunda e depois com a 3, matematicamente e logicamente falando, as condições ficarão assim **( x = 2 ou x = 3 ) & y = 4**. Quando se trata de 4 condições, a coisa muda pouca coisa **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 )**, caso seja 5 **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 ) & y = 4**, assim por diante, basta adaptar a lógica para a consulta.
+
+### 3. Método "dadosRepetidos"
+Método de uso opcional e sem parâmetros. Seu uso impede que tenham linhas duplicadas na consulta. Simples :D
+
+Como ele é tão simples, reaproveitarei o exemplo anterior.
+
+**Exemplo 1**
+
+Linha SQL
+
+`SELECT DISTINCT nome, email, email2 FROM tbl_usuarios WHERE id = 2;`
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'tbl_usuarios' );`
+
+`$consulta->adicionarCondicoes( 'id' , "=" , 2 );`
+
+`$consulta->dadosRepetidos( );`
+
+`$consulta->adicionarColunas( 'nome' );`
+
+`$consulta->adicionarColunas( 'email' );`
+
+`$consulta->adicionarColunas( 'email2' );`
+
+`$resultado = $consulta->processarPDO();`
+
+### 4. Método "adicionarIntervalo" 
+Este método é responsável por realizar condições por busca em intervalo entre dois números ou duas datas. Ele possui 3 parâmetros. Caso esteja usando o método **"adicionarCondicoes"**, as condições realizada por esse método serão executadas após as do método **"adicionarCondicoes"**.
+
+* 1º Parâmetro ( Coluna ) **Obrigatório** :  
+> Este parâmetro recebe o nome da coluna no qual deseja buscar.
+
+* 2º Parâmetro ( Valor Inicial ) **Obrigatório** :  
+> Este parâmetro recebe o valor inicial do intervalo.
+
+* 3º Parâmetro ( Valor Final ) **Obrigatório** :  
+> Este parâmetro recebe o valor final do intervalo.
+
+Vamos aos exemplos
+
+**Exemplo 1:**
+
+Linha SQL
+
+`SELECT * FROM Products WHERE Price BETWEEN 10 AND 20;`
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'Products' );`
+
+`$consulta->adicionarIntervalo( 'Price' , 10 , 20 );`
+
+`$consulta->adicionarColunas( );`
+
+`$resultado = $consulta->processarPDO();`
+
+**Exemplo 2:**
+
+Linha SQL
+
+`SELECT nome_completo, data_nascimento FROM usuarios WHERE data_nascimento BETWEEN 1990-01-01 AND 1999-12-31;`
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'usuarios' );`
+
+`$consulta->adicionarIntervalo( 'data_nascimento' , '1990-01-01' , '1999-12-31' );`
+
+`$consulta->adicionarColunas( 'nome_completo' );`
+
+`$consulta->adicionarColunas( 'data_nascimento' );`
+
+`$resultado = $consulta->processarPDO();`
+
+### 5. Método "adicionarComparador" 
+Este método é responsável por atribuir os operadores lógicos entre as condições, caso suas condições sejam apenas "AND", seu uso é opcional, entretanto se deseja usar "OR" ou "NOT", é necessário utilizar este método. 
+
+* 1º Parâmetro ( Operador Lógico ) **Não obrigatório** : 
+
+> Esse parâmetro tem valor padrão **AND**, os valores aceitos são "AND" , "OR" , "NOT".
+
+Vamos ao exemplo
+
+**Exemplo 1:**
+
+Linha SQL
+
+`SELECT * FROM Customers WHERE City='Berlin' OR City='München';`
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'Customers' );`
+
+`$consulta->adicionarCondicoes( 'City' , "=" , 'Berlin' );`
+
+`$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`
+
+`$consulta->adicionarComparador( "OR" );`
+
+`$consulta->adicionarColunas( );`
+
+`$resultado = $consulta->processarPDO();`
+
+> Observação: Notem que esse método é opcional, pode ser usado para as condições geradas por **"adicionarCondicoes"** e **"adicionarIntervalo"** , para cada condição após a primeira, você pode adicionar um operador lógico, caso contrário o AND é atribuído automaticamente.
+
+### 6. Método "adicionarColunas" 
+Este método é responsável por atribuir as colunas nas quais você deseja recebe as informações, esse método precisa ser chamado ao menos uma vez.
+
+* 1º Parâmetro ( Nome da Coluna ) **Não obrigatório** :  
+
+> Esse parâmetro tem valor padrão **'*'** , que é responsável por mostrar todas as colunas da tabela. Os valores recebidos nesse parâmetro podem ser por exemplo 'username' ou '(user.username) as User_name', dependendo dá lógica, este segundo exemplo usamos geralmente no caso do inner join.
+
+Vamos ao exemplo, aproveitando o exemplo anterior
+
+**Exemplo 1:**
+
+Linha SQL
+
+`SELECT City, Country FROM Customers WHERE City='Berlin' OR City='München';`
+
+Agora a mesma estrutura SQL como objeto:
+
+`$consulta =  new SelectPDO( 'Customers' );`
+
+`$consulta->adicionarCondicoes( 'City' , "=" , 'Berlin' );`
+
+`$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`
+
+`$consulta->adicionarComparador( "OR" );`
+
+`$consulta->adicionarColunas( 'City' );`
+
+`$consulta->adicionarColunas( 'Country' );`
+
+`$resultado = $consulta->processarPDO();`
