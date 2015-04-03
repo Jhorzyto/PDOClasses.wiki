@@ -12,7 +12,7 @@ Vamos começar pelo método construtor, onde recebe como único parâmetro o nom
 **`$consulta =  new SelectPDO( 'tbl_usuarios' );`**
 > Nesse exemplo, instanciei o objeto e ao mesmo tempo adicionei o nome da tabela que irei trabalhar. Bem simples esse! 
 
-### 2. Método "adicionarCondicoes"
+### 2. Método "clausula"
 Usado para adicionar comparações na consulta, ou os famosos where. É o ponto chave para uma consulta específica. Esse método possuí 4 parâmetros. Para cada condição, você precisará chamar esse método. 
 
 * 1º Parâmetro ( Coluna ) **Obrigatório** : 
@@ -38,13 +38,13 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'tbl_usuarios' );`
 
-**`$consulta->adicionarCondicoes( 'id' , "=" , 2 );`**
+**`$consulta->clausula( 'id' , "=" , 2 );`**
 
-`$consulta->adicionarColunas( 'nome' );`
+`$consulta->coluna( 'nome' );`
 
-`$consulta->adicionarColunas( 'email' );`
+`$consulta->coluna( 'email' );`
 
-`$consulta->adicionarColunas( 'email2' );`
+`$consulta->coluna( 'email2' );`
 
 `$resultado = $consulta->processarPDO();`
 
@@ -58,13 +58,13 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'tbl_usuarios' );`
 
-**`$consulta->adicionarCondicoes( 'id' , "=" , 'ABS(-2)' , false );`**
+**`$consulta->clausula( 'id' , "=" , 'ABS(-2)' , false );`**
 
-`$consulta->adicionarColunas( 'nome' );`
+`$consulta->coluna( 'nome' );`
 
-`$consulta->adicionarColunas( 'email' );`
+`$consulta->coluna( 'email' );`
 
-`$consulta->adicionarColunas( 'email2' );`
+`$consulta->coluna( 'email2' );`
 
 `$resultado = $consulta->processarPDO();`
 
@@ -78,23 +78,23 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'Customers' );`
 
-`$consulta->adicionarColunas( );`
+`$consulta->coluna( );`
 
-**`$consulta->adicionarCondicoes( 'City' , "=" , 'Berlin' );`**
+**`$consulta->clausula( 'City' , "=" , 'Berlin' );`**
 
-**`$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`**
+**`$consulta->clausula( 'City' , "=" , 'München' );`**
 
-**`$consulta->adicionarCondicoes( 'Country' , "=" , 'Germany' );`**
+**`$consulta->clausula( 'Country' , "=" , 'Germany' );`**
 
-`$consulta->adicionarComparador( "OR" );`
+`$consulta->operadorClausula( "OR" );`
 
-`$consulta->adicionarComparador( );`
+`$consulta->operadorClausula( );`
 
 `$resultado = $consulta->processarPDO();`
 
 > Observação: Notem que quando se trata com mais de 2 condições, a classe compara a primeira com a segunda e depois com a 3, matematicamente e logicamente falando, as condições ficarão assim **( x = 2 ou x = 3 ) & y = 4**. Quando se trata de 4 condições, a coisa muda pouca coisa **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 )**, caso seja 5 **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 ) & y = 4**, assim por diante, basta adaptar a lógica para a consulta.
 
-### 3. Método "dadosRepetidos"
+### 3. Método "semLinhasRepeditas"
 Método de uso opcional e sem parâmetros. Seu uso impede que tenham linhas duplicadas na consulta. Simples :D
 
 Como ele é tão simples, reaproveitarei o exemplo anterior.
@@ -109,20 +109,20 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'tbl_usuarios' );`
 
-`$consulta->adicionarCondicoes( 'id' , "=" , 2 );`
+`$consulta->clausula( 'id' , "=" , 2 );`
 
-**`$consulta->dadosRepetidos( );`**
+**`$consulta->semLinhasRepeditas( );`**
 
-`$consulta->adicionarColunas( 'nome' );`
+`$consulta->coluna( 'nome' );`
 
-`$consulta->adicionarColunas( 'email' );`
+`$consulta->coluna( 'email' );`
 
-`$consulta->adicionarColunas( 'email2' );`
+`$consulta->coluna( 'email2' );`
 
 `$resultado = $consulta->processarPDO();`
 
-### 4. Método "adicionarIntervalo" 
-Este método é responsável por realizar condições por busca em intervalo entre dois números ou duas datas. Ele possui 3 parâmetros. Caso esteja usando o método **"adicionarCondicoes"**, as condições realizada por esse método serão executadas após as do método **"adicionarCondicoes"**.
+### 4. Método "clausulaPorIntervalo" 
+Este método é responsável por realizar condições por busca em intervalo entre dois números ou duas datas. Ele possui 3 parâmetros. Caso esteja usando o método **"clausula"**, as condições realizada por esse método serão executadas após as do método **"clausula"**.
 
 * 1º Parâmetro ( Coluna ) **Obrigatório** :  
 > Este parâmetro recebe o nome da coluna no qual deseja buscar.
@@ -145,9 +145,9 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'Products' );`
 
-**`$consulta->adicionarIntervalo( 'Price' , 10 , 20 );`**
+**`$consulta->clausulaPorIntervalo( 'Price' , 10 , 20 );`**
 
-`$consulta->adicionarColunas( );`
+`$consulta->coluna( );`
 
 `$resultado = $consulta->processarPDO();`
 
@@ -161,15 +161,15 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'usuarios' );`
 
-**`$consulta->adicionarIntervalo( 'data_nascimento' , '1990-01-01' , '1999-12-31' );`**
+**`$consulta->clausulaPorIntervalo( 'data_nascimento' , '1990-01-01' , '1999-12-31' );`**
 
-`$consulta->adicionarColunas( 'nome_completo' );`
+`$consulta->coluna( 'nome_completo' );`
 
-`$consulta->adicionarColunas( 'data_nascimento' );`
+`$consulta->coluna( 'data_nascimento' );`
 
 `$resultado = $consulta->processarPDO();`
 
-### 5. Método "adicionarComparador" 
+### 5. Método "operadorClausula" 
 Este método é responsável por atribuir os operadores lógicos entre as condições, caso suas condições sejam apenas "AND", seu uso é opcional, entretanto se deseja usar "OR" ou "NOT", é necessário utilizar este método. 
 
 * 1º Parâmetro ( Operador Lógico ) **Não obrigatório** : 
@@ -188,19 +188,19 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'Customers' );`
 
-`$consulta->adicionarCondicoes( 'City' , "=" , 'Berlin' );`
+`$consulta->clausula( 'City' , "=" , 'Berlin' );`
 
-`$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`
+`$consulta->clausula( 'City' , "=" , 'München' );`
 
-**`$consulta->adicionarComparador( "OR" );`**
+**`$consulta->operadorClausula( "OR" );`**
 
-`$consulta->adicionarColunas( );`
+`$consulta->coluna( );`
 
 `$resultado = $consulta->processarPDO();`
 
-> Observação: Notem que esse método é opcional, pode ser usado para as condições geradas por **"adicionarCondicoes"** e **"adicionarIntervalo"** , para cada condição após a primeira, você pode adicionar um operador lógico, caso contrário o AND é atribuído automaticamente.
+> Observação: Notem que esse método é opcional, pode ser usado para as condições geradas por **"clausula"** e **"clausulaPorIntervalo"** , para cada condição após a primeira, você pode adicionar um operador lógico, caso contrário o AND é atribuído automaticamente.
 
-### 6. Método "adicionarColunas" 
+### 6. Método "coluna" 
 Este método é responsável por atribuir as colunas nas quais você deseja recebe as informações, esse método precisa ser chamado ao menos uma vez.
 
 * 1º Parâmetro ( Nome da Coluna ) **Não obrigatório** :  
@@ -219,19 +219,19 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'Customers' );`
 
-`$consulta->adicionarCondicoes( 'City' , "=" , 'Berlin' );`
+`$consulta->clausula( 'City' , "=" , 'Berlin' );`
 
-`$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`
+`$consulta->clausula( 'City' , "=" , 'München' );`
 
-`$consulta->adicionarComparador( "OR" );`
+`$consulta->operadorClausula( "OR" );`
 
-**`$consulta->adicionarColunas( 'City' );`**
+**`$consulta->coluna( 'City' );`**
 
-**`$consulta->adicionarColunas( 'Country' );`**
+**`$consulta->coluna( 'Country' );`**
 
 `$resultado = $consulta->processarPDO();`
 
-### 7. Método "adicionarTabelas" 
+### 7. Método "relacionamento" 
 Este método é responsável por adicionar tabelas para realizar consultas relacionadas, se o usuário usar apenas 1 parâmetro, o sistema faz o relacionamento atráves do Natual Join, contudo se os outros 2 parâmetros estiverem preenchidos, o sistema usa o inner join.
 
 * 1º Parâmetro ( Nome da Tabela para Relacionamento ) **Obrigatório** :  
@@ -258,13 +258,13 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'table111' );`
 
-`$consulta->adicionarColunas( 'id' );`
+`$consulta->coluna( 'id' );`
 
-`$consulta->adicionarColunas( 'aval1' );`
+`$consulta->coluna( 'aval1' );`
 
-`$consulta->adicionarColunas( 'cval1' );`
+`$consulta->coluna( 'cval1' );`
 
-**`$consulta->adicionarTabelas( 'table113' );`**
+**`$consulta->relacionamento( 'table113' );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -278,19 +278,19 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'produtos AS p' );`
 
-`$consulta->adicionarColunas( 'p.*' );`
+`$consulta->coluna( 'p.*' );`
 
-`$consulta->adicionarColunas( '(c.nome) AS categoria' );`
+`$consulta->coluna( '(c.nome) AS categoria' );`
 
-**`$consulta->adicionarTabelas( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`**
+**`$consulta->relacionamento( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`**
 
-`$consulta->adicionarOrdenacoes( 'p.nome' );`
+`$consulta->ordenacao( 'p.nome' );`
 
 `$resultado = $consulta->processarPDO();`
 
 > Observação: Notem que no segundo exemplo é necessário ter um pouco de atenção e de conhecimento de inner join para fazer uma comparação. A principio pode ser difícil, mas com o tempo é bem simples compreender, além de adicionar vários relacionamentos. rs
 
-### 8. Método "adicionarOrdenacoes" 
+### 8. Método "ordenacao" 
 Este método é responsável por adicionar uma ordenação por coluna em crescente ou decrescente.
 
 * 1º Parâmetro ( Nome da coluna para ordenar ) **Obrigatório** :  
@@ -313,11 +313,11 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 't1' );`
 
-`$consulta->adicionarCondicoes( 'key_part1' , ">" , 'constant' );`
+`$consulta->clausula( 'key_part1' , ">" , 'constant' );`
 
-`$consulta->adicionarColunas( );`
+`$consulta->coluna( );`
 
-**`$consulta->adicionarOrdenacoes( 'key_part1' , 'ASC' );`**
+**`$consulta->ordenacao( 'key_part1' , 'ASC' );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -331,15 +331,15 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 't1' );`
 
-`$consulta->adicionarColunas( );`
+`$consulta->coluna( );`
 
-**`$consulta->adicionarOrdenacoes( 'key_part1' , 'DESC' );`**
+**`$consulta->ordenacao( 'key_part1' , 'DESC' );`**
 
-**`$consulta->adicionarOrdenacoes( 'key_part2' );`**
+**`$consulta->ordenacao( 'key_part2' );`**
 
 `$resultado = $consulta->processarPDO();`
 
-### 9. Método "adicionarLimites" 
+### 9. Método "limite" 
 Este método é responsável por adicionar um limite na quantidade de linhas da consulta.
 
 * 1º Parâmetro ( Limite inicial ) **Obrigatório** :  
@@ -362,13 +362,13 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'noticias' );`
 
-`$consulta->adicionarCondicoes( 'ativa' , "=" , 1 );`
+`$consulta->clausula( 'ativa' , "=" , 1 );`
 
-`$consulta->adicionarColunas( );`
+`$consulta->coluna( );`
 
-`$consulta->adicionarOrdenacoes( 'data' , 'DESC' );`	
+`$consulta->ordenacao( 'data' , 'DESC' );`	
 
-**`$consulta->adicionarLimites( 0 , 15 );`**
+**`$consulta->limite( 0 , 15 );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -382,13 +382,13 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'noticias' );`
 
-`$consulta->adicionarCondicoes( 'ativa' , "=" , 1 );`
+`$consulta->clausula( 'ativa' , "=" , 1 );`
 
-`$consulta->adicionarColunas( );`
+`$consulta->coluna( );`
 
-`$consulta->adicionarOrdenacoes( 'data' , 'DESC' );`	
+`$consulta->ordenacao( 'data' , 'DESC' );`	
 
-**`$consulta->adicionarLimites( 30 , 15 );`**
+**`$consulta->limite( 30 , 15 );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -407,13 +407,13 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'tbl_usuarios' );`
 
-`$consulta->adicionarCondicoes( 'id' , "=" , 2 );`
+`$consulta->clausula( 'id' , "=" , 2 );`
 
-`$consulta->adicionarColunas( 'nome' );`
+`$consulta->coluna( 'nome' );`
 
-`$consulta->adicionarColunas( 'email' );`
+`$consulta->coluna( 'email' );`
 
-`$consulta->adicionarColunas( 'email2' );`
+`$consulta->coluna( 'email2' );`
 
 **`$resultado = $consulta->processarPDO();`**
 
@@ -441,13 +441,13 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'produtos AS p' );`
 
-`$consulta->adicionarColunas( 'p.*' );`
+`$consulta->coluna( 'p.*' );`
 
-`$consulta->adicionarColunas( '(c.nome) AS categoria' );`
+`$consulta->coluna( '(c.nome) AS categoria' );`
 
-`$consulta->adicionarTabelas( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`
+`$consulta->relacionamento( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`
 
-`$consulta->adicionarOrdenacoes( 'p.nome' );`
+`$consulta->ordenacao( 'p.nome' );`
 
 **`$resultado = $consulta->processarPDO();`**
 
