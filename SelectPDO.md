@@ -59,7 +59,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'tbl_usuarios' );`
 
-**`$consulta->clausula( 'id' , "=" , 'ABS(-2)' , false );`**
+**`$consulta->clausula( 'id' , "=" , 'ABS(-2)' , true );`**
 
 `$consulta->coluna( 'nome' );`
 
