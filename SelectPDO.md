@@ -9,7 +9,7 @@ Vamos começar!!
 ### 1. Método construtor.
 Vamos começar pelo método construtor, onde recebe como único parâmetro o nome da tabela:
 
-`$consulta =  new SelectPDO( 'tbl_usuarios' );` 
+**`$consulta =  new SelectPDO( 'tbl_usuarios' );`**
 > Nesse exemplo, instanciei o objeto e ao mesmo tempo adicionei o nome da tabela que irei trabalhar. Bem simples esse! 
 
 ### 2. Método "adicionarCondicoes"
@@ -38,7 +38,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'tbl_usuarios' );`
 
-`$consulta->adicionarCondicoes( 'id' , "=" , 2 );`
+**`$consulta->adicionarCondicoes( 'id' , "=" , 2 );`**
 
 `$consulta->adicionarColunas( 'nome' );`
 
@@ -58,7 +58,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'tbl_usuarios' );`
 
-`$consulta->adicionarCondicoes( 'id' , "=" , 'ABS(-2)' , false );`
+**`$consulta->adicionarCondicoes( 'id' , "=" , 'ABS(-2)' , false );`**
 
 `$consulta->adicionarColunas( 'nome' );`
 
@@ -80,11 +80,11 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarColunas( );`
 
-`$consulta->adicionarCondicoes( 'City' , "=" , 'Berlin' );`
+**`$consulta->adicionarCondicoes( 'City' , "=" , 'Berlin' );`**
 
-`$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`
+**`$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`**
 
-`$consulta->adicionarCondicoes( 'Country' , "=" , 'Germany' );`
+**`$consulta->adicionarCondicoes( 'Country' , "=" , 'Germany' );`**
 
 `$consulta->adicionarComparador( "OR" );`
 
@@ -111,7 +111,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarCondicoes( 'id' , "=" , 2 );`
 
-`$consulta->dadosRepetidos( );`
+**`$consulta->dadosRepetidos( );`**
 
 `$consulta->adicionarColunas( 'nome' );`
 
@@ -145,7 +145,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'Products' );`
 
-`$consulta->adicionarIntervalo( 'Price' , 10 , 20 );`
+**`$consulta->adicionarIntervalo( 'Price' , 10 , 20 );`**
 
 `$consulta->adicionarColunas( );`
 
@@ -161,7 +161,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta =  new SelectPDO( 'usuarios' );`
 
-`$consulta->adicionarIntervalo( 'data_nascimento' , '1990-01-01' , '1999-12-31' );`
+**`$consulta->adicionarIntervalo( 'data_nascimento' , '1990-01-01' , '1999-12-31' );`**
 
 `$consulta->adicionarColunas( 'nome_completo' );`
 
@@ -192,7 +192,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarCondicoes( 'City' , "=" , 'München' );`
 
-`$consulta->adicionarComparador( "OR" );`
+**`$consulta->adicionarComparador( "OR" );`**
 
 `$consulta->adicionarColunas( );`
 
@@ -225,9 +225,9 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarComparador( "OR" );`
 
-`$consulta->adicionarColunas( 'City' );`
+**`$consulta->adicionarColunas( 'City' );`**
 
-`$consulta->adicionarColunas( 'Country' );`
+**`$consulta->adicionarColunas( 'Country' );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -264,7 +264,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarColunas( 'cval1' );`
 
-`$consulta->adicionarTabelas( 'table113' );`
+**`$consulta->adicionarTabelas( 'table113' );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -282,7 +282,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarColunas( '(c.nome) AS categoria' );`
 
-`$consulta->adicionarTabelas( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`
+**`$consulta->adicionarTabelas( 'categorias AS c' ,' p.categoria_id' ,' c.id' );`**
 
 `$consulta->adicionarOrdenacoes( 'p.nome' );`
 
@@ -317,7 +317,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarColunas( );`
 
-`$consulta->adicionarOrdenacoes( 'key_part1' , 'ASC' );`
+**`$consulta->adicionarOrdenacoes( 'key_part1' , 'ASC' );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -333,9 +333,9 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarColunas( );`
 
-`$consulta->adicionarOrdenacoes( 'key_part1' , 'DESC' );`
+**`$consulta->adicionarOrdenacoes( 'key_part1' , 'DESC' );`**
 
-`$consulta->adicionarOrdenacoes( 'key_part2' );`
+**`$consulta->adicionarOrdenacoes( 'key_part2' );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -368,7 +368,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarOrdenacoes( 'data' , 'DESC' );`	
 
-`$consulta->adicionarLimites( 0 , 15 );`
+**`$consulta->adicionarLimites( 0 , 15 );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -388,7 +388,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarOrdenacoes( 'data' , 'DESC' );`	
 
-`$consulta->adicionarLimites( 30 , 15 );`
+**`$consulta->adicionarLimites( 30 , 15 );`**
 
 `$resultado = $consulta->processarPDO();`
 
@@ -415,7 +415,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarColunas( 'email2' );`
 
-`$resultado = $consulta->processarPDO();`
+**`$resultado = $consulta->processarPDO();`**
 
 `if ( is_object($resultado) ) {`
 
@@ -449,7 +449,7 @@ Agora a mesma estrutura SQL como objeto:
 
 `$consulta->adicionarOrdenacoes( 'p.nome' );`
 
-`$resultado = $consulta->processarPDO();`
+**`$resultado = $consulta->processarPDO();`**
 
 `if ( is_object($resultado) ) {`
 
