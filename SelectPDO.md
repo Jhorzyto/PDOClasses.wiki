@@ -2,7 +2,7 @@
 
 Para usar essa classe, é necessário instancia-la em um objeto.
 
-Está classe é responsável por realizar consultas de diversas formas no sql, até com relacionamento.!
+Está classe é responsável por realizar consultas nas tabelas do banco de dados relacional compatível com PDO!!
 
 Vamos começar!!
 
@@ -13,20 +13,21 @@ Vamos começar pelo método construtor, onde recebe como único parâmetro o nom
 > Nesse exemplo, instanciei o objeto e ao mesmo tempo adicionei o nome da tabela que irei trabalhar. Bem simples esse! 
 
 ### 2. Método "clausula"
-Usado para adicionar comparações na consulta, ou os famosos where. É o ponto chave para uma consulta específica. Esse método possuí 4 parâmetros. Para cada condição, você precisará chamar esse método. 
+Usado para adicionar cláusula à classe, ou o famoso WHERE. É o ponto chave para realizar uma consulta bem específica. Este método possuí 4 parâmetros. Lembre-se para cada cláusula será preciso chamar esse método novamente. 
 
 * 1º Parâmetro ( Coluna ) **Obrigatório** : 
-> Esse parâmetro recebe o nome da coluna da tabela no qual você deseja fazer a comparação com um valor.
+> Este parâmetro recebe o nome da coluna da tabela escolhida.
 
 * 2º Parâmetro ( Operador ) **Obrigatório** : 
-> Esse parâmetro recebe o operador de comparação entre a tabela e o valor. Parâmetros aceitos "=", ">", ">=", "<", "<=", "<>", "LIKE", "NOT LIKE".
+> Este parâmetro recebe o operador matemático para cláusula. Valores aceitos "=", ">", ">=", "<", "<=", "<>", "LIKE", "NOT LIKE".
+
 * 3º Parâmetro ( Valor ) **Obrigatório** : 
-> Esse parâmetro recebe o valor para ser comparado à coluna.
+> Este parâmetro recebe o valor da cláusula.
 
-* 4º Parâmetro ( Blindagem ) **Não obrigatório** : 
-> Esse parâmetro tem valor padrão **false**, utilizamos ele quando precisamos usar alguma função no valor ou quando o valor é o nome de outra coluna. 
+* 4º Parâmetro ( Antiblindagem ) **Não obrigatório** : 
+> Este parâmetro não é obrigatório, seu valor padrão é **false**. Recomendado usar quando o valor têm uma função do banco de dados. 
 
-Agora que já expliquei os parâmetros, vamos aos exemplos:
+Exemplos:
 
 **Exemplo 1**
 
@@ -92,12 +93,12 @@ Agora a mesma estrutura SQL como objeto:
 
 `$resultado = $consulta->processarPDO();`
 
-> Observação: Notem que quando se trata com mais de 2 condições, a classe compara a primeira com a segunda e depois com a 3, matematicamente e logicamente falando, as condições ficarão assim **( x = 2 ou x = 3 ) & y = 4**. Quando se trata de 4 condições, a coisa muda pouca coisa **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 )**, caso seja 5 **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 ) & y = 4**, assim por diante, basta adaptar a lógica para a consulta.
+> Observação: Notem que quando há mais de 2 cláusulas, a classe compara a primeira e/ou a segunda e depois com e/ou a terceira, matematicamente falando, as cláusulas serão tratadas assim: **( x = 2 ou x = 3 ) & y = 4**. Quando se trata de 4 cláusulas, comparamos a primeira e/ou a segunda com a terceira e/ou quarta, vejam:  **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 )**, já com 5 cláusulas a estrutura fica assim: **( x = 2 ou x = 3 ) & ( y = 4 ou y = 5 ) & y = 4**, acho que da para entender como irá ficar com mais cláusulas , basta adaptar a lógica à consulta.
 
 ### 3. Método "semLinhasRepeditas"
-Método de uso opcional e sem parâmetros. Seu uso impede que tenham linhas duplicadas na consulta. Simples :D
+Usado para impedir linhas repetidas nos resultados. Além de simples, seu uso é opcional.
 
-Como ele é tão simples, reaproveitarei o exemplo anterior.
+Aproveitando o exemplo anterior:
 
 **Exemplo 1**
 
@@ -122,10 +123,10 @@ Agora a mesma estrutura SQL como objeto:
 `$resultado = $consulta->processarPDO();`
 
 ### 4. Método "clausulaPorIntervalo" 
-Este método é responsável por realizar condições por busca em intervalo entre dois números ou duas datas. Ele possui 3 parâmetros. Caso esteja usando o método **"clausula"**, as condições realizada por esse método serão executadas após as do método **"clausula"**.
+Usado para adicionar cláusula por intervalos à classe, ou o famoso BETWEEN. É bastante usado para realizar consultas por intervalo entre dois números ou duas datas. Este método possuí 3 parâmetros. Lembre-se caso esteja usando o método **"clausula"** neste objeto, as cláusulas por intervalos serão realizadas após todas as cláusulas simples, e para cada cláusula por intervalos será preciso chamar esse método novamente. 
 
 * 1º Parâmetro ( Coluna ) **Obrigatório** :  
-> Este parâmetro recebe o nome da coluna no qual deseja buscar.
+> Este parâmetro recebe o nome da coluna da tabela escolhida.
 
 * 2º Parâmetro ( Valor Inicial ) **Obrigatório** :  
 > Este parâmetro recebe o valor inicial do intervalo.
@@ -133,7 +134,7 @@ Este método é responsável por realizar condições por busca em intervalo ent
 * 3º Parâmetro ( Valor Final ) **Obrigatório** :  
 > Este parâmetro recebe o valor final do intervalo.
 
-Vamos aos exemplos
+Exemplos
 
 **Exemplo 1:**
 
@@ -170,13 +171,13 @@ Agora a mesma estrutura SQL como objeto:
 `$resultado = $consulta->processarPDO();`
 
 ### 5. Método "operadorClausula" 
-Este método é responsável por atribuir os operadores lógicos entre as condições, caso suas condições sejam apenas "AND", seu uso é opcional, entretanto se deseja usar "OR" ou "NOT", é necessário utilizar este método. 
+Usado para escolher os operadores lógicos entre as cláusulas, caso contrário, as cláusulas receberam operadores "AND" por padrão. Seu uso é opcional.
 
 * 1º Parâmetro ( Operador Lógico ) **Não obrigatório** : 
 
-> Este parâmetro tem valor padrão **AND**, os valores aceitos são "AND" , "OR" , "NOT".
+> Este parâmetro recebe o operador lógico, os valores aceitos são "AND" , "OR" , "NOT". Ele tem como valor padrão **AND**.
 
-Vamos ao exemplo
+Exemplo
 
 **Exemplo 1:**
 
@@ -198,16 +199,16 @@ Agora a mesma estrutura SQL como objeto:
 
 `$resultado = $consulta->processarPDO();`
 
-> Observação: Notem que esse método é opcional, pode ser usado para as condições geradas por **"clausula"** e **"clausulaPorIntervalo"** , para cada condição após a primeira, você pode adicionar um operador lógico, caso contrário o AND é atribuído automaticamente.
+> Observação: Notem que esse método é opcional, pode ser usado para as cláusulas geradas pelos métodos **"clausula"** e **"clausulaPorIntervalo"** , para cada cláusula após a primeira, você pode adicionar um operador lógico.
 
 ### 6. Método "coluna" 
-Este método é responsável por atribuir as colunas nas quais você deseja recebe as informações, esse método precisa ser chamado ao menos uma vez.
+Usado para escolher quais colunas você deseja recebe as informações. Este método precisa ser chamado ao menos uma vez por objeto.
 
-* 1º Parâmetro ( Nome da Coluna ) **Não obrigatório** :  
+* 1º Parâmetro ( Coluna ) **Não obrigatório** :  
 
-> Este parâmetro tem valor padrão **'*'** , que é responsável por mostrar todas as colunas da tabela. Os valores recebidos nesse parâmetro podem ser por exemplo 'username' ou '(user.username) as User_name', dependendo dá lógica, este segundo exemplo usamos geralmente no caso do inner join.
+> Este parâmetro recebe o nome da coluna. Ele tem como valor padrão **'*'** .
 
-Vamos ao exemplo, aproveitando o exemplo anterior
+Exemplo
 
 **Exemplo 1:**
 
@@ -232,21 +233,21 @@ Agora a mesma estrutura SQL como objeto:
 `$resultado = $consulta->processarPDO();`
 
 ### 7. Método "relacionamento" 
-Este método é responsável por adicionar tabelas para realizar consultas relacionadas, se o usuário usar apenas 1 parâmetro, o sistema faz o relacionamento atráves do Natual Join, contudo se os outros 2 parâmetros estiverem preenchidos, o sistema usa o inner join.
+Usado para relacionamento entre tabelas. Este método possuí 3 parâmetros, se usado apenas 1 parâmetro, a classe faz o relacionamento atráves do Natual Join, contudo se os outros 2 parâmetros forem usados, a classe usa faz o relacionamento atráves do Inner Join.
 
 * 1º Parâmetro ( Nome da Tabela para Relacionamento ) **Obrigatório** :  
 
-> Este parâmetro recebe o nome da tabela no qual a consulta fará relacionamento, tanto para natural join, quando para inner join.
+> Este parâmetro recebe o nome da tabela , tanto para Natural Join, quanto para Inner Join.
 
-* 2º Parâmetro ( Nome da coluna da tabela atual para condição ) **Não obrigatório** : 
+* 2º Parâmetro ( Nome da coluna da tabela atual ) **Não obrigatório** : 
 
-> Este parâmetro recebe o nome da coluna da tabela atual que deseja comparar com a coluna da tabela de relacionamento, usada apenas caso escolha inner join como relacionamento.
+> Este parâmetro recebe o nome da coluna da tabela atual que deseja comparar com a coluna da tabela de relacionamento, usada apenas caso escolha Inner Join como relacionamento.
 
 * 3º Parâmetro ( Nome da coluna da tabela de relacionamento para condição ) **Não obrigatório** : 
 
-> Este parâmetro recebe o nome da coluna da tabela de relacionamento que deseja comparar com a coluna da tabela atual, usada apenas caso escolha inner join como relacionamento.
+> Este parâmetro recebe o nome da coluna da tabela de relacionamento que deseja comparar com a coluna da tabela atual, usada apenas caso escolha Inner Join como relacionamento.
 
-Vamos aos exemplos
+Exemplos
 
 **Exemplo 1: Natural Join**
 
@@ -288,20 +289,20 @@ Agora a mesma estrutura SQL como objeto:
 
 `$resultado = $consulta->processarPDO();`
 
-> Observação: Notem que no segundo exemplo é necessário ter um pouco de atenção e de conhecimento de inner join para fazer uma comparação. A principio pode ser difícil, mas com o tempo é bem simples compreender, além de adicionar vários relacionamentos. rs
+> Observação: Notem que no segundo exemplo é necessário ter um pouco de atenção e de conhecimento de que deseja para fazer uma comparação. A príncipio pode parecer confuso, mas com um pouco de atenção eke pode ser compreensivo rs.
 
 ### 8. Método "ordenacao" 
-Este método é responsável por adicionar uma ordenação por coluna em crescente ou decrescente.
+Usado para escolher uma coluna para ordenar ou classificar em crescente ou decrescente. Método de uso opcional.
 
-* 1º Parâmetro ( Nome da coluna para ordenar ) **Obrigatório** :  
+* 1º Parâmetro ( Coluna ) **Obrigatório** :  
 
-> Este parâmetro recebe o nome da coluna no qual deseja ordenação.
+> Este parâmetro recebe o nome da coluna.
 
 * 2º Parâmetro ( Tipo de ordenação ) **Não obrigatório** : 
 
-> Este parâmetro tem como valor padrão **"ASC"**, os valores permitidos são "ASC" e "DESC". Este parâmetro armazena o tipo de ordenação que deseja à coluna.
+> Este parâmetro recebe o tipo de ordenação, os valores aceitáveis são são "ASC" e "DESC". Seu valor padrão é  **"ASC"**.
 
-Vamos aos exemplos
+Exemplo
 
 **Exemplo 1**
 
@@ -340,7 +341,7 @@ Agora a mesma estrutura SQL como objeto:
 `$resultado = $consulta->processarPDO();`
 
 ### 9. Método "limite" 
-Este método é responsável por adicionar um limite na quantidade de linhas da consulta.
+Usado para adicionar limite a quantidade de linhas retornadas. Este método possuí 2 parâmetros. Método de uso opcional.
 
 * 1º Parâmetro ( Limite inicial ) **Obrigatório** :  
 
@@ -350,7 +351,7 @@ Este método é responsável por adicionar um limite na quantidade de linhas da 
 
 > Este parâmetro recebe o número do limite final.
 
-Método bem simples, vamos aos exemplos para ficar mais claro.
+Exemplo
 
 **Exemplo 1**
 
@@ -393,9 +394,9 @@ Agora a mesma estrutura SQL como objeto:
 `$resultado = $consulta->processarPDO();`
 
 ### 10. Método "processarPDO" 
-Este método mais importante da classe, é ele quem faz todo o processo e converte consulta para o pdo. Ele não tem parâmetros e seu retorno é um objeto do tipo **"PDO"** caso ocorra tudo bem, caso contrário ele retorna **"false"** . Ahhh, esse método só pode ser chamado após organizar sua consulta, recomendamos armazenar o retorno desse método em outra variável como podem ver nos exemplos. 
+Este método mais importante da classe, é ele quem faz todo o processo e converte consulta para o PDO. Ele não tem parâmetros e seu retorno é um objeto do tipo **"PDO"** caso ocorra tudo bem, caso contrário ele retorna **"false"** . Ahhh, esse método só pode ser chamado após organizar sua consulta, recomendamos armazenar o retorno desse método em outra variável como podem ver nos exemplos. 
 
-Vamos aos exemplos.
+Exemplos
 
 **Exemplo 1**
 
